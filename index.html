@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Micro-Skill Olympics - Learn Skills in 5 Minutes Daily | MicroSkill.io</title>
+    <meta name="description" content="Join The Micro-Skill Olympics! Compete in 5-minute skill challenges, climb leaderboards, and win real prizes while learning new abilities.">
+    
+    <!-- Open Graph for social sharing -->
+    <meta property="og:title" content="The Micro-Skill Olympics - Learn Skills in 5 Minutes Daily">
+    <meta property="og:description" content="A gamified platform where people compete in 5-minute skill challenges to learn new abilities and win prizes.">
+    <meta property="og:image" content="https://microskill.io/og-image.jpg">
+    <meta property="og:url" content="https://microskill.io">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Micro-Skill Olympics">
+    <meta name="twitter:description" content="Compete in 5-minute skill challenges and win prizes!">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <span class="logo-icon">🏅</span>
+                    <span class="logo-text">MicroSkill.io</span>
+                </div>
+                <button class="nav-cta">Join Early Access</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">🚀 Launching Soon</div>
+                <h1 class="hero-title">
+                    Master New Skills in
+                    <span class="gradient-text">5 Minutes Daily</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Join The Micro-Skill Olympics! Compete in bite-sized challenges, 
+                    climb the leaderboards, and win real prizes while learning.
+                </p>
+                <div class="hero-cta-group">
+                    <button class="btn-primary" onclick="scrollToSignup()">
+                        Get Early Access
+                        <span class="btn-arrow">→</span>
+                    </button>
+                    <button class="btn-secondary" onclick="startDemoChallenge()">
+                        Try Demo Challenge
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-label">Early Signups</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" data-target="50">0</div>
+                        <div class="stat-label">Skills Available</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">$<span data-target="1000">0</span></div>
+                        <div class="stat-label">In Prizes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-decoration"></div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Get started in seconds, compete in minutes</p>
+            <div class="steps-grid">
+                <div class="step" data-step="1">
+                    <div class="step-icon">📱</div>
+                    <h3>Choose Your Challenge</h3>
+                    <p>Pick from 50+ micro-skills across coding, design, languages, and more</p>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-icon">⏱️</div>
+                    <h3>Complete in 5 Minutes</h3>
+                    <p>Each challenge is designed to be completed in just 5 minutes</p>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-icon">🏆</div>
+                    <h3>Climb the Leaderboard</h3>
+                    <p>Compete with others globally and see your rank rise</p>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-icon">🎁</div>
+                    <h3>Win Real Prizes</h3>
+                    <p>Top performers win courses, subscriptions, and cash prizes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Challenge Section -->
+    <section class="demo-challenge">
+        <div class="container">
+            <h2 class="section-title">Try a Sample Challenge</h2>
+            <p class="section-subtitle">Experience the thrill of micro-learning</p>
+            
+            <div class="challenge-container" id="challengeContainer">
+                <div class="challenge-header">
+                    <div class="challenge-info">
+                        <span class="challenge-category">JavaScript</span>
+                        <span class="challenge-difficulty">Beginner</span>
+                    </div>
+                    <div class="challenge-timer">
+                        <span class="timer-icon">⏱️</span>
+                        <span id="timer">5:00</span>
+                    </div>
+                </div>
+                
+                <div class="challenge-content" id="challengeContent">
+                    <div class="challenge-start" id="challengeStart">
+                        <h3>Array Sum Challenge</h3>
+                        <p>Can you write a function that returns the sum of all numbers in an array?</p>
+                        <button class="btn-primary" onclick="startDemoChallenge()">
+                            Start Challenge
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                    
+                    <div class="challenge-active" id="challengeActive" style="display: none;">
+                        <h3>Write a function that returns the sum of an array</h3>
+                        <div class="code-editor">
+                            <pre><code>function sumArray(numbers) {
+    // Your code here
+    
+}</code></pre>
+                        </div>
+                        <div class="challenge-options">
+                            <button class="option-btn" onclick="checkAnswer('A')">
+                                A) return numbers.reduce((a, b) => a + b, 0);
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer('B')">
+                                B) return numbers.sum();
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer('C')">
+                                C) return Math.sum(numbers);
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer('D')">
+                                D) return numbers.total();
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="challenge-complete" id="challengeComplete" style="display: none;">
+                        <div class="success-icon">🎉</div>
+                        <h3>Challenge Complete!</h3>
+                        <p class="challenge-score">You scored <span id="score">100</span> points!</p>
+                        <p>Great job! In a real challenge, you'd see your position on the leaderboard.</p>
+                        <button class="btn-primary" onclick="scrollToSignup()">
+                            Join to Compete for Real
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mock Leaderboard -->
+    <section class="leaderboard-preview">
+        <div class="container">
+            <h2 class="section-title">Live Leaderboard</h2>
+            <p class="section-subtitle">See who's dominating today's challenges</p>
+            
+            <div class="leaderboard">
+                <div class="leaderboard-header">
+                    <span>Rank</span>
+                    <span>Player</span>
+                    <span>Score</span>
+                    <span>Streak</span>
+                </div>
+                <div class="leaderboard-row champion">
+                    <span class="rank">🥇</span>
+                    <span class="player">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=1" alt="Avatar">
+                        CodeNinja42
+                    </span>
+                    <span class="score">2,450</span>
+                    <span class="streak">🔥 15</span>
+                </div>
+                <div class="leaderboard-row">
+                    <span class="rank">🥈</span>
+                    <span class="player">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=2" alt="Avatar">
+                        SkillMaster
+                    </span>
+                    <span class="score">2,380</span>
+                    <span class="streak">🔥 12</span>
+                </div>
+                <div class="leaderboard-row">
+                    <span class="rank">🥉</span>
+                    <span class="player">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=3" alt="Avatar">
+                        QuickLearner
+                    </span>
+                    <span class="score">2,290</span>
+                    <span class="streak">🔥 8</span>
+                </div>
+                <div class="leaderboard-row">
+                    <span class="rank">4</span>
+                    <span class="player">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=4" alt="Avatar">
+                        ByteRunner
+                    </span>
+                    <span class="score">2,150</span>
+                    <span class="streak">🔥 5</span>
+                </div>
+                <div class="leaderboard-row">
+                    <span class="rank">5</span>
+                    <span class="player">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=5" alt="Avatar">
+                        MicroPro
+                    </span>
+                    <span class="score">2,080</span>
+                    <span class="streak">🔥 3</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Micro-Skill Olympics?</h2>
+            <p class="section-subtitle">Learning has never been this fun and rewarding</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>5-minute challenges fit perfectly into your busy schedule</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Gamified Learning</h3>
+                    <p>Points, streaks, and achievements make learning addictive</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Global Competition</h3>
+                    <p>Compete with learners worldwide in real-time</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>50+ Skills</h3>
+                    <p>From coding to languages, design to data science</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Real Prizes</h3>
+                    <p>Win courses, subscriptions, and cash rewards</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Track Progress</h3>
+                    <p>See your skills improve with detailed analytics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="signup">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Level Up Your Skills?</h2>
+                <p class="cta-subtitle">Join the waitlist and be first to compete when we launch!</p>
+                
+                <form class="signup-form" id="signupForm">
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Enter your email" required>
+                        <button type="submit" class="btn-submit">
+                            Get Early Access
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </form>
+                
+                <p class="cta-note">
+                    🎁 Early access members get 100 bonus points and exclusive challenges!
+                </p>
+            </div>
+        </div>
+        <div class="cta-decoration"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🏅</span>
+                    <span class="logo-text">MicroSkill.io</span>
+                </div>
+                <p class="footer-tagline">Learn. Compete. Win. Repeat.</p>
+                <p class="footer-copyright">© 2024 The Micro-Skill Olympics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
